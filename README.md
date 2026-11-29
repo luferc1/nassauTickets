@@ -200,6 +200,10 @@ Commits pequenos, seguindo o padrão `tipo: descrição` (`feat`, `fix`, `docs`,
 | [`docs/mockups`](docs/mockups) | Protótipos das telas |
 | [`docs/branding`](docs/branding) | Logotipo e identidade visual |
 
+## Uso de inteligência artificial
+
+Este projeto foi desenvolvido com apoio do Claude (Anthropic), que gerou parte do código e da documentação. Os commits indicam a coautoria (`Co-Authored-By`). O grupo revisa e testa o resultado, conforme o roteiro em [`docs/requirements/plano-de-testes.md`](docs/requirements/plano-de-testes.md), e é responsável pelo que entrega.
+
 ## Licença
 
 Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE).
