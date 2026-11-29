@@ -1,0 +1,185 @@
+:root {
+  --azul: #0b5f8a;
+  --azul-escuro: #083f5c;
+  --fundo: #f4f7f9;
+  --superficie: #ffffff;
+  --texto: #14212b;
+  --texto-suave: #43545f;
+  --borda: #c5d1d9;
+  --sp: #b42318; /* prioritária */
+  --sg: #0b5f8a; /* geral */
+  --se: #1b7a3d; /* exames */
+  --erro-bg: #fde8e6;
+  --erro-txt: #7a1a12;
+  --ok-bg: #e2f5e8;
+  --ok-txt: #14532d;
+  --info-bg: #e5f1f8;
+  --info-txt: #083f5c;
+  --raio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.8rem; margin: 0 0 0.75rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+.lead { font-size: 1.1rem; color: var(--texto-suave); }
+
+:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
+
+.pular-conteudo {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.pular-conteudo:focus { left: 0; }
+
+/* ---------- cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--azul);
+  color: #fff;
+}
+.cabecalho a { color: #fff; text-decoration: none; }
+.marca { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.2rem; }
+.cabecalho nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.cabecalho nav a { display: block; padding: 0.4rem 0.9rem; border-radius: 8px; }
+.cabecalho nav a:hover, .cabecalho nav a[aria-current='page'] { background: var(--azul-escuro); }
+.usuario { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+
+.conteudo { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.conteudo:focus, .tela-cheia:focus { outline: none; }
+.tela-cheia { min-height: 100vh; padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+/* ---------- botões e formulários ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  border: 2px solid var(--azul);
+  background: var(--superficie);
+  color: var(--azul-escuro);
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover:not(:disabled) { background: var(--info-bg); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primario { background: var(--azul); color: #fff; }
+.btn-primario:hover:not(:disabled) { background: var(--azul-escuro); }
+.btn-secundario { background: transparent; border-color: currentColor; }
+.cabecalho .btn-secundario { color: #fff; }
+.cabecalho .btn-secundario:hover:not(:disabled) { background: var(--azul-escuro); }
+.btn-grande { font-size: 1.2rem; padding: 1rem 1.5rem; min-height: 60px; }
+
+.campo { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.campo label { font-weight: 600; }
+.campo input, .campo select {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  min-height: 44px;
+}
+
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.5rem; margin-top: 1.5rem; }
+.cartao-estreito { max-width: 420px; }
+
+.banner { padding: 0.75rem 1rem; border-radius: 8px; margin: 1rem 0; }
+.banner-erro { background: var(--erro-bg); color: var(--erro-txt); border: 1px solid #f3b4ad; }
+.banner-ok { background: var(--ok-bg); color: var(--ok-txt); }
+.banner-info { background: var(--info-bg); color: var(--info-txt); }
+
+/* ---------- home ---------- */
+.cards-home { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cards-home a {
+  display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem;
+  background: var(--superficie); border: 2px solid var(--borda); border-radius: var(--raio);
+  text-decoration: none; color: inherit;
+}
+.cards-home a:hover { border-color: var(--azul); }
+.cards-home strong { font-size: 1.2rem; color: var(--azul-escuro); }
+
+/* ---------- tipos de senha ---------- */
+.tipo-SP { --cor: var(--sp); }
+.tipo-SG { --cor: var(--sg); }
+.tipo-SE { --cor: var(--se); }
+
+.senha-cartao { border: 3px solid var(--cor, var(--borda)); border-radius: var(--raio); background: #fff; padding: 1rem 1.5rem; text-align: center; margin: 1rem 0; }
+.senha-numero { font-size: 2rem; font-weight: 800; margin: 0; letter-spacing: 0.03em; color: var(--cor); }
+.senha-destaque .senha-numero { font-size: 3rem; }
+.senha-tipo, .senha-estado { margin: 0; color: var(--texto-suave); }
+
+/* ---------- totem ---------- */
+.totem { text-align: center; }
+.totem-botoes { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.btn-totem {
+  display: flex; flex-direction: column; gap: 0.35rem; align-items: center;
+  padding: 1.75rem 1rem; font-size: 1.6rem;
+  background: var(--cor); border-color: var(--cor); color: #fff; min-height: 130px;
+}
+.btn-totem:hover:not(:disabled) { filter: brightness(0.9); background: var(--cor); }
+.btn-totem-titulo { font-size: 2rem; font-weight: 800; }
+.btn-totem-desc { font-size: 1rem; font-weight: 400; }
+
+/* ---------- painel ---------- */
+.painel-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.painel-atual { background: var(--cor, var(--azul)); color: #fff; border-radius: var(--raio); text-align: center; padding: 2rem 1rem; margin: 1rem 0; }
+.painel-numero { font-size: clamp(3rem, 12vw, 7rem); font-weight: 900; line-height: 1.1; margin: 0; letter-spacing: 0.04em; }
+.painel-guiche { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; margin: 0; }
+.painel-tipo { font-size: 1.4rem; margin: 0; }
+.painel-ultima { display: inline-block; background: #ffb703; color: #1a1a1a; font-weight: 800; padding: 0.25rem 1rem; border-radius: 999px; margin: 0 0 0.5rem; animation: pulsar 1.2s ease-in-out infinite; }
+.painel-vazio { font-size: 1.3rem; color: var(--texto-suave); text-align: center; padding: 2rem 0; }
+.painel-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.painel-lista li { display: flex; gap: 1.5rem; align-items: center; background: #fff; border-left: 8px solid var(--cor); border-radius: 8px; padding: 0.75rem 1rem; font-size: 1.4rem; }
+.painel-lista-numero { font-weight: 800; min-width: 10ch; }
+.selo { background: #ffb703; color: #1a1a1a; font-size: 0.9rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+
+@keyframes pulsar { 50% { opacity: 0.6; } }
+
+/* ---------- atendimento ---------- */
+.fila-resumo { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 0.6rem 1rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+/* ---------- gestão ---------- */
+.abas { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--borda); margin-bottom: 1rem; flex-wrap: wrap; }
+.aba { font: inherit; background: none; border: none; padding: 0.6rem 1.1rem; cursor: pointer; border-bottom: 4px solid transparent; font-weight: 600; min-height: 44px; }
+.aba-ativa { border-bottom-color: var(--azul); color: var(--azul-escuro); }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.filtros .campo { margin-bottom: 0; }
+.indicadores { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1rem 0; }
+.indicadores li { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 0.75rem 1rem; display: flex; flex-direction: column; }
+.indicadores span { color: var(--texto-suave); font-size: 0.9rem; }
+.indicadores strong { font-size: 1.4rem; }
+
+.tabela-wrapper { overflow-x: auto; margin: 1.25rem 0; }
+.tabela { border-collapse: collapse; width: 100%; background: #fff; font-size: 0.9rem; }
+.tabela caption { text-align: left; font-weight: 700; padding: 0.5rem 0; font-size: 1rem; }
+.tabela th, .tabela td { border: 1px solid var(--borda); padding: 0.45rem 0.6rem; text-align: left; }
+.tabela th { background: var(--info-bg); }
+
+@media (min-width: 700px) {
+  .totem-botoes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-ultima { animation: none; }
+}
