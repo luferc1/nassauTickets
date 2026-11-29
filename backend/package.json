@@ -1,0 +1,19 @@
+{
+  "name": "nassautickets-backend",
+  "version": "1.0.0",
+  "description": "API do nassauTickets - Sistema de Controle de Atendimento de Laboratório de Análises Clínicas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test",
+    "simular": "node scripts/simular.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
