@@ -13,6 +13,7 @@ Projeto da disciplina de desenvolvimento Web (UNINASSAU), baseado no documento *
 | Kauã Melo | 01875354 |
 | Matheus Ferreira Sá | 01929205 |
 | Tamires Costa | 01914660 |
+| Amauri Montalvão | 01900640 |
 
 ## Objetivo
 
